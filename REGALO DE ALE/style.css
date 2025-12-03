@@ -1,0 +1,67 @@
+:root{
+  --duracion: 5s;
+  --color-inicial: #000;
+  --color-final: #fff;
+  --rosa: #ff4da6;
+}
+
+*{box-sizing:border-box;}
+html, body {height:100%; margin:0; overflow:hidden;}
+body{
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  background: var(--color-inicial);
+  animation: bg-shift var(--duracion) ease-in-out forwards;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
+}
+
+h1{
+  font-size: 2.5rem; font-weight:700; margin-bottom:20px; opacity:0; text-align:center;
+}
+.title1{ color:#000; animation:text-appear var(--duracion) ease-in-out forwards; }
+.title1.fade-out{ animation:text-fade-out 1.5s forwards; }
+.title2, .title3{
+  position:relative; top:-15%; color:#000; opacity:0;
+}
+.title2.show, .title3.show{ animation:text-appear-late 0.5s forwards; }
+
+.heart{
+  position:relative; top:-17%; width:140px; height:140px;
+  transform: scale(0.6); opacity:0;
+  animation:heart-appear var(--duracion) ease-in-out forwards;
+  filter: drop-shadow(0 8px 24px rgba(255,77,166,0.35));
+  cursor:pointer; margin-top:-180px;
+}
+.heart:before, .heart:after{
+  content:""; position:absolute; left:70px; top:0;
+  width:70px; height:110px; background:var(--rosa);
+  border-radius:70px 70px 0 0; transform-origin:0 100%;
+}
+.heart:before{ transform: rotate(-45deg); }
+.heart:after{ left:0; transform:rotate(45deg); transform-origin:100% 100%; }
+
+.spider{ font-size:7rem; line-height:1; margin-top:15px; cursor:pointer; opacity:0; transition:opacity 0.3s ease; z-index:5;}
+.spider.show{ opacity:1; }
+
+.web{
+  position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0);
+  font-size:5rem; opacity:0; pointer-events:none; z-index:10;
+}
+.web.expand{ animation:web-expand 3s forwards; }
+
+.catch-message, .birthday-message{
+  font-size:28px; text-align:center; margin-top:10px; opacity:0; transition:opacity 0.3s ease;
+}
+.birthday-message{ font-weight:bold; color:#000000; }
+
+body.rose{ animation:bg-to-rose 3s forwards; }
+.heart.expand{ animation:heart-expand 3s forwards; }
+
+@keyframes bg-shift{ 0%{background:var(--color-inicial);}50%{background:#bbb;}100%{background:var(--color-final);} }
+@keyframes bg-to-rose{0%{background:var(--color-final);}100%{background:var(--rosa);}}
+@keyframes heart-appear{0%{opacity:0; transform:scale(0.6);}40%{opacity:1; transform:scale(1);}100%{opacity:1; transform:scale(1);}}
+@keyframes heart-expand{0%{transform:scale(1); opacity:1;}50%{transform:scale(10); opacity:0.8;}100%{transform:scale(25); opacity:0;}}
+@keyframes text-appear{0%,25%{opacity:0;}40%{opacity:1;}100%{opacity:1;}}
+@keyframes text-fade-out{0%{opacity:1;}100%{opacity:0;}}
+@keyframes text-appear-late{0%{opacity:0; transform:translateY(20px);}100%{opacity:1; transform:translateY(0);}}
+@keyframes web-expand{0%{transform:translate(-50%,-50%) scale(0); opacity:0;}50%{transform:translate(-50%,-50%) scale(8); opacity:0.8;}100%{transform:translate(-50%,-50%) scale(20); opacity:1;}}
+
